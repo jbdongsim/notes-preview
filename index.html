@@ -56,6 +56,7 @@
 .nt-art .bk-cover{display:block;max-height:340px;width:auto;max-width:70%;margin:22px auto 0;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
 .nt-art .bk-q{font-size:17px;font-weight:700;color:#031138;background:#fff8e1;border-left:4px solid #FEBE3E;border-radius:10px;padding:14px 16px;margin:14px 0}
 .nt-card h3{font-size:17px;font-weight:800;color:var(--navy);margin:8px 0 6px;line-height:1.45;word-break:keep-all}
+.nt-card .nb{display:flex;flex-direction:column;flex:1}.nt-card .nt-go{align-self:flex-start;margin-top:14px;font-size:14px;font-weight:800;padding:8px 14px;border-radius:999px;background:#031138;color:#FEBE3E}.nt-card:hover .nt-go{background:#12294A}
 .nt-card p{font-size:14px;color:var(--muted);margin:0;line-height:1.55;word-break:keep-all}
 .nt-reader{position:fixed;inset:0;z-index:2147483000;background:rgba(3,17,56,.55);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 14px 120px}
 .nt-reader.open{display:flex}
@@ -114,7 +115,7 @@ var ben=N.filter(function(x){return x.cat==='파트너기관혜택'});
 var grid=document.getElementById('ntGrid');
 arts.concat(ben).forEach(function(n){var b='<span class="nt-badge '+(CLS[n.cat]||'c1')+'">'+(ICO[n.cat]||'')+' '+e(n.cat)+'</span>';
 var c=document.createElement('button');c.className='nt-card';c.dataset.id=n.id;c.dataset.cat=n.cat;
-c.innerHTML='<img src="'+n.img+'" alt="" loading="lazy"><div class="nb">'+b+'<h3>'+e(n.title)+'</h3><p>'+e(n.sub)+'</p></div>';grid.appendChild(c);
+c.innerHTML='<img src="'+n.img+'" alt="" loading="lazy"><div class="nb">'+b+'<h3>'+e(n.title)+'</h3><p>'+e(n.sub)+'</p>'+(n.cat==='파트너기관혜택'?'<span class="nt-go">자세히 보기 →</span>':'')+'</div>';grid.appendChild(c);
 var t=document.createElement('template');t.id='art-'+n.id;
 t.innerHTML='<img src="'+n.img+'" alt=""><div class="ab">'+b+'<h2>'+e(n.title)+'</h2><p class="sub">'+e(n.sub)+'</p>'+n.body+((n.more||[]).length?'<div class="nt-more">'+n.more.map(function(m){return '<a href="'+m[1]+'"'+(/^https?:/.test(m[1])&&m[1].indexOf('jbdongsim.co.kr')<0?' target="_blank" rel="noopener"':'')+'>'+e(m[0])+' →</a>'}).join('')+'</div>':'')+'<p class="nt-foot">글 · 중부산동심 &nbsp;|&nbsp; 사진 · AI로 만든 이미지 (실제 인물이 아닙니다)</p></div>';
 document.body.appendChild(t);});

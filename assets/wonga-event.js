@@ -16,23 +16,23 @@
   '.wg-scroll img{display:block;width:100%;height:auto}'+
   '.wg-more{display:flex;align-items:center;justify-content:center;gap:10px;background:#FEBE3E;color:#031138;font:900 19px/1 Pretendard,system-ui,sans-serif;padding:17px 14px;border:0;width:100%;cursor:pointer;letter-spacing:-.3px}'+
   '.wg-more:hover{background:#ffcd5c}.wg-more i{font-style:normal;font-size:15px}'+
-  '.wg-foot{display:flex;justify-content:space-between;align-items:center;background:#0b1b4a;color:#c9d3f2;font:600 14px/1 Pretendard,system-ui,sans-serif;padding:12px 16px}'+
+  '.wg-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;background:#0b1b4a;color:#c9d3f2;font:600 14px/1 Pretendard,system-ui,sans-serif;padding:12px 16px}'+
   '.wg-foot button,.wg-foot a{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:none;padding:4px 2px}'+
   '.wg-foot a{color:#FEBE3E;font-weight:800}'+
   '.wg-x{position:absolute;top:10px;right:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#031138;font:700 24px/42px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}'+
-  '.wg-snd{position:absolute;top:10px;left:10px;z-index:3;height:38px;border-radius:999px;border:0;background:rgba(3,17,56,.78);color:#fff;font:800 14px/38px Pretendard,system-ui,sans-serif;padding:0 14px;cursor:pointer}'+
-  '.wg-back{display:none}.wg-ov.detail .wg-back{display:inline}.wg-ov.detail .wg-more{display:none}'+
+  '.wg-snd{position:absolute;top:10px;left:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(3,17,56,.8);color:#FEBE3E;font:900 20px/38px system-ui,sans-serif;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}.wg-snd.on{animation:wgPulse 1.2s ease-in-out infinite}@keyframes wgPulse{50%{transform:scale(1.1)}}'+
+  '.wg-back{display:none}.wg-ov.detail .wg-back{display:inline}.wg-ov.detail .wg-more{display:none}.wg-ov.detail .wg-hide{display:none}'+
   '@media(max-width:520px){.wg-box{border-radius:18px}.wg-more{font-size:17px;padding:15px 12px}.wg-foot{font-size:13px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','우리 원 원가 만들기 프로젝트');
-  ov.innerHTML = '<div class="wg-box"><button type="button" class="wg-snd" aria-label="샘플 음악 켜기">♪ 샘플 음악 듣기</button><button type="button" class="wg-x" aria-label="닫기">×</button>'+
+  ov.innerHTML = '<div class="wg-box"><button type="button" class="wg-snd" aria-label="샘플 음악 켜기" title="샘플 음악 듣기">🔇</button><button type="button" class="wg-x" aria-label="닫기">×</button>'+
     '<div class="wg-scroll"><img class="wg-img" src="'+IMG+'wonga-cover.jpg'+V+'" alt="2027 협약 감사 이벤트 - 우리 원 원가 만들기 프로젝트. 중부산동심과 2027년 협약을 맺어 주시는 원에 원하시는 노랫말과 리듬으로 원가를 무료로 만들어 드립니다. 문의 노영근 대표 010-3752-2699"></div>'+
     '<button type="button" class="wg-more">원가 만들기 자세히 보기 <i>▶</i></button>'+
-    '<div class="wg-foot"><button type="button" class="wg-hide">오늘 하루 보지 않기</button><span><button type="button" class="wg-back">◀ 처음으로</button> &nbsp; <a href="tel:01037522699">📞 노영근 대표</a></span></div></div>';
+    '<div class="wg-foot"><button type="button" class="wg-hide">오늘 하루 보지 않기</button><button type="button" class="wg-back">◀ 처음으로</button><a href="tel:01037522699">📞 문의 노영근 대표</a></div></div>';
   var au = new Audio(MP3); au.loop = true; au.volume = 0.55; au.preload = 'auto';
   var snd = ov.querySelector('.wg-snd'), img = ov.querySelector('.wg-img'), sc = ov.querySelector('.wg-scroll');
   var playing = false;
-  function setSnd(){ snd.textContent = playing ? '🔊 음악 끄기' : '♪ 샘플 음악 듣기'; snd.setAttribute('aria-label', playing ? '샘플 음악 끄기' : '샘플 음악 켜기'); }
+  function setSnd(){ snd.textContent = playing ? '♫' : '🔇'; snd.classList.toggle('on', playing); snd.title = playing ? '샘플 음악 끄기' : '샘플 음악 듣기'; snd.setAttribute('aria-label', playing ? '샘플 음악 끄기' : '샘플 음악 켜기'); }
   function play(){ try { document.querySelectorAll('audio').forEach(function(a){ if (a !== au && !a.paused) a.pause(); }); } catch(e){} var p = au.play(); if (p && p.then) p.then(function(){ playing = true; setSnd(); }).catch(function(){ playing = false; setSnd(); }); else { playing = true; setSnd(); } }
   function stop(){ au.pause(); playing = false; setSnd(); }
   function close(){ stop(); ov.remove(); document.documentElement.style.overflow = ''; }

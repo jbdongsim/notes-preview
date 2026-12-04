@@ -28,7 +28,7 @@
   ov.innerHTML = '<div class="wg-box"><button type="button" class="wg-snd" aria-label="샘플 음악 켜기" title="샘플 음악 듣기">🔇</button><button type="button" class="wg-x" aria-label="닫기">×</button>'+
     '<div class="wg-scroll"><img class="wg-img" src="'+IMG+'wonga-cover.jpg'+V+'" alt="2027 협약 감사 이벤트 - 우리 원 원가 만들기 프로젝트. 중부산동심과 2027년 협약을 맺어 주시는 원에 원하시는 노랫말과 리듬으로 원가를 무료로 만들어 드립니다. 문의 노영근 대표 010-3752-2699"></div>'+
     '<button type="button" class="wg-more">원가 만들기 자세히 보기 <i>▶</i></button>'+
-    '<div class="wg-foot"><button type="button" class="wg-hide">오늘 하루 보지 않기</button><button type="button" class="wg-back">◀ 처음으로</button><a href="tel:01037522699">📞 문의 노영근 대표</a></div></div>';
+    '<div class="wg-foot"><button type="button" class="wg-hide">오늘 하루 보지 않기</button><button type="button" class="wg-back">◀ 처음으로</button><a href="tel:01037522699">📞 노영근 대표</a></div></div>';
   var au = new Audio(MP3); au.loop = true; au.volume = 0.55; au.preload = 'auto';
   var snd = ov.querySelector('.wg-snd'), img = ov.querySelector('.wg-img'), sc = ov.querySelector('.wg-scroll');
   var playing = false;
